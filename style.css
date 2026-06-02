@@ -303,6 +303,46 @@ html, body {
   background: rgba(255, 255, 255, 0.07);
 }
 
+.paint-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+}
+.paint-tool {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.paint-tool.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+#paint-canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  background: #1e1e1e;
+}
+
+.game-hud {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
 /* ── Windows ── */
 .window {
   position: absolute;
