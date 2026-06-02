@@ -18,7 +18,8 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-  background: url('https://images.unsplash.com/photo-1518896126017-7e02101f1d18?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+  background-attachment: fixed;
 }
 
 /* ── Desktop ── */
