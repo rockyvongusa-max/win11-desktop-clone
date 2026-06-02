@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows 11 Desktop Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="desktop">
+    <!-- Shortcuts will be injected here by JS -->
+  </div>
+
+  <div id="taskbar">
+    <button class="start-btn" aria-label="Open Start menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+        <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+      </svg>
+    </button>
+    <button aria-label="Search">🔍</button>
+    <button aria-label="Task View">⊞</button>
+    <div id="running-apps">
+      <!-- active windows show here -->
+    </div>
+    <div id="system-tray">12:00 PM</div>
+  </div>
+
+  <!-- Start Menu -->
+  <div id="start-menu" class="hidden">
+    <div class="start-search">
+      <input type="text" placeholder="Type here to search" />
+      <button class="search-reset">✕</button>
+    </div>
+    <div class="start-grid">
+      <div class="start-item pinned">
+        <div class="start-icon">📧</div>
+        <span>Mail</span>
+      </div>
+      <div class="start-item pinned">
+        <div class="start-icon">🌐</div>
+        <span>Edge</span>
+      </div>
+      <div class="start-item pinned">
+        <div class="start-icon">📁</div>
+        <span>Files</span>
+      </div>
+      <div class="start-item pinned">
+        <div class="start-icon">🎵</div>
+        <span>Music</span>
+      </div>
+      <div class="start-item recent">
+        <div class="start-icon">📄</div>
+        <span>Report.docx</span>
+      </div>
+      <div class="start-item recent">
+        <div class="start-icon">📊</div>
+        <span>Budget.xlsx</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
