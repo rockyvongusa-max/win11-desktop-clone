@@ -104,77 +104,77 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
- function openWindow(name, icon) {
-   const id = 'app-' + name.toLowerCase().replace(/\s+/g, '-');
-   const existing = document.getElementById(id);
-   if (existing) {
-     existing.remove();
-     const tab = document.getElementById('tab-' + id);
-     if (tab) tab.remove();
-   }
+function openWindow(name, icon) {
+  const id = 'app-' + name.toLowerCase().replace(/\s+/g, '-');
+  const existing = document.getElementById(id);
+  if (existing) {
+    existing.remove();
+    const tab = document.getElementById('tab-' + id);
+    if (tab) tab.remove();
+  }
 
-   const desktopRect = document.getElementById('desktop').getBoundingClientRect();
+  const desktopRect = document.getElementById('desktop').getBoundingClientRect();
 
-   const win = document.createElement('div');
-   win.className = 'window';
-   win.id = id;
-   win.style.left = Math.max(desktopRect.left, 80) + 'px';
-   win.style.top = Math.max(desktopRect.top, 40) + 'px';
-   win.style.width = '520px';
-   win.style.height = '380px';
-   win.innerHTML = `
-     <div class="titlebar">
-       <div class="title">
-         <span class="win-icon">${icon}</span>
-         <span>${name}</span>
-       </div>
-       <div class="window-controls">
-         <button class="btn-minimize" aria-label="Minimize">−</button>
-         <button class="btn-maximize" aria-label="Maximize">□</button>
-         <button class="btn-close" aria-label="Close">✕</button>
-       </div>
-     </div>
-     <div class="content" id="${id}-content"></div>
-     <div class="resize-handle n" data-dir="n"></div>
-     <div class="resize-handle s" data-dir="s"></div>
-     <div class="resize-handle e" data-dir="e"></div>
-     <div class="resize-handle w" data-dir="w"></div>
-     <div class="resize-handle ne" data-dir="ne"></div>
-     <div class="resize-handle nw" data-dir="nw"></div>
-     <div class="resize-handle se" data-dir="se"></div>
-     <div class="resize-handle sw" data-dir="sw"></div>
-   `;
+  const win = document.createElement('div');
+  win.className = 'window';
+  win.id = id;
+  win.style.left = Math.max(desktopRect.left, 80) + 'px';
+  win.style.top = Math.max(desktopRect.top, 40) + 'px';
+  win.style.width = '520px';
+  win.style.height = '380px';
+  win.innerHTML = `
+    <div class="titlebar">
+      <div class="title">
+        <span class="win-icon">${icon}</span>
+        <span>${name}</span>
+      </div>
+      <div class="window-controls">
+        <button class="btn-minimize" aria-label="Minimize">−</button>
+        <button class="btn-maximize" aria-label="Maximize">□</button>
+        <button class="btn-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="content" id="${id}-content"></div>
+    <div class="resize-handle n" data-dir="n"></div>
+    <div class="resize-handle s" data-dir="s"></div>
+    <div class="resize-handle e" data-dir="e"></div>
+    <div class="resize-handle w" data-dir="w"></div>
+    <div class="resize-handle ne" data-dir="ne"></div>
+    <div class="resize-handle nw" data-dir="nw"></div>
+    <div class="resize-handle se" data-dir="se"></div>
+    <div class="resize-handle sw" data-dir="sw"></div>
+  `;
 
-   document.body.appendChild(win);
-   bindWindowControls(win, id, icon, name);
+  document.body.appendChild(win);
+  bindWindowControls(win, id, icon, name);
 
-   const content = win.querySelector(`#${id}-content`);
-   if (name === 'Paint') initPaintApp(content);
-   else if (name === '3D Game') init3DGameApp(content, win);
-   else content.textContent = `${name} — simulated window content.`;
+  const content = win.querySelector(`#${id}-content`);
+  if (name === 'Paint') initPaintApp(content);
+  else if (name === '3D Game') init3DGameApp(content, win);
+  else content.textContent = `${name} — simulated window content.`;
 
-   const tab = document.createElement('button');
-   tab.className = 'app-tab active';
-   tab.id = 'tab-' + id;
-   tab.innerHTML = `${icon} <span>${name}</span>`;
-   tab.addEventListener('click', () => {
-     const isMin = win.classList.contains('minimized');
-     if (isMin) {
-       win.classList.remove('minimized');
-       win.style.display = '';
-       tab.classList.add('active');
-       bringToFront(win);
-     } else if (win.classList.contains('maximized')) {
-       win.classList.remove('maximized');
-       tab.classList.remove('active');
-     } else {
-       win.classList.add('minimized');
-       win.style.display = 'none';
-       tab.classList.remove('active');
-     }
-   });
-   runningApps.appendChild(tab);
- }
+  const tab = document.createElement('button');
+  tab.className = 'app-tab active';
+  tab.id = 'tab-' + id;
+  tab.innerHTML = `${icon} <span>${name}</span>`;
+  tab.addEventListener('click', () => {
+    const isMin = win.classList.contains('minimized');
+    if (isMin) {
+      win.classList.remove('minimized');
+      win.style.display = '';
+      tab.classList.add('active');
+      bringToFront(win);
+    } else if (win.classList.contains('maximized')) {
+      win.classList.remove('maximized');
+      tab.classList.remove('active');
+    } else {
+      win.classList.add('minimized');
+      win.style.display = 'none';
+      tab.classList.remove('active');
+    }
+  });
+  runningApps.appendChild(tab);
+}
 
 function bindWindowControls(win, id, icon, name) {
   const titlebar = win.querySelector('.titlebar');
@@ -284,11 +284,11 @@ function bringToFront(win) {
 
 function initPaintApp(root) {
   root.innerHTML = `
-    <div class="paint-toolbar">
-      <button class="paint-tool active" data-tool="draw">✏️ Draw</button>
-      <button class="paint-tool" data-tool="erase">🧽 Erase</button>
-      <input type="color" value="#60cdff" id="paint-color" />
-      <button id="paint-clear">🗑 Clear</button>
+    <div class="app-toolbar">
+      <button class="tool-btn active" data-tool="draw">✏️ Draw</button>
+      <button class="tool-btn" data-tool="erase">🧹 Erase</button>
+      <label class="tool-btn">🎨 <input type="color" id="paint-color" value="#ff33cc" /></label>
+      <button id="paint-clear" class="tool-btn">🗑 Clear</button>
     </div>
     <canvas id="paint-canvas"></canvas>
   `;
@@ -296,36 +296,28 @@ function initPaintApp(root) {
   const canvas = root.querySelector('#paint-canvas');
   const colorInput = root.querySelector('#paint-color');
   const clearBtn = root.querySelector('#paint-clear');
-  const tools = root.querySelectorAll('.paint-tool');
-
-  function resizeCanvas() {
-    const rect = root.getBoundingClientRect();
-    canvas.width = Math.max(200, rect.width);
-    canvas.height = Math.max(120, rect.height - 40);
-  }
-  resizeCanvas();
-
-  const ctx = canvas.getContext('2d');
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+  const toolBtns = root.querySelectorAll('.tool-btn[data-tool]');
 
   let drawing = false;
   let tool = 'draw';
   let lastX = 0;
   let lastY = 0;
 
-  tools.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tools.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      tool = btn.dataset.tool;
-    });
-  });
+  function resize() {
+    const rect = root.getBoundingClientRect();
+    canvas.width = Math.max(160, Math.floor(rect.width));
+    canvas.height = Math.max(120, Math.floor(rect.height - 40));
+  }
 
-  colorInput.addEventListener('input', () => {
-    tool = 'draw';
-    tools.forEach(b => {
-      b.classList.toggle('active', b.dataset.tool === 'draw');
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  toolBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tool = btn.dataset.tool;
+      toolBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     });
   });
 
@@ -335,21 +327,23 @@ function initPaintApp(root) {
 
   canvas.addEventListener('pointerdown', (e) => {
     drawing = true;
-    lastX = e.offsetX;
-    lastY = e.offsetY;
+    const point = getPoint(e);
+    lastX = point.x;
+    lastY = point.y;
     canvas.setPointerCapture(e.pointerId);
   });
 
   canvas.addEventListener('pointermove', (e) => {
     if (!drawing) return;
+    const point = getPoint(e);
     ctx.beginPath();
     ctx.moveTo(lastX, lastY);
-    ctx.lineTo(e.offsetX, e.offsetY);
-    ctx.strokeStyle = tool === 'erase' ? '#1e1e1e' : colorInput.value;
-    ctx.lineWidth = tool === 'erase' ? 18 : 3;
+    ctx.lineTo(point.x, point.y);
+    ctx.strokeStyle = tool === 'erase' ? '#1c1c1c' : colorInput.value;
+    ctx.lineWidth = tool === 'erase' ? 18 : 4;
     ctx.stroke();
-    lastX = e.offsetX;
-    lastY = e.offsetY;
+    lastX = point.x;
+    lastY = point.y;
   });
 
   canvas.addEventListener('pointerup', (e) => {
@@ -357,74 +351,85 @@ function initPaintApp(root) {
     canvas.releasePointerCapture(e.pointerId);
   });
 
-  new ResizeObserver(resizeCanvas).observe(root);
+  function getPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
+  }
+
+  new ResizeObserver(() => {
+    resize();
+  }).observe(root);
+  resize();
 }
 
 function init3DGameApp(root, win) {
   root.innerHTML = `
-    <div id="game-container"></div>
-    <div class="game-hud">Press SPACE or Tap to jump</div>
+    <div id="three-root" class="three-root"></div>
+    <div class="game-hud">Score: 0 | Press SPACE to jump</div>
   `;
 
   const script = document.createElement('script');
   script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  script.onload = () => bootGame(root, win);
+  script.onload = () => bootThreeGame(root, win);
   script.onerror = () => {
-    root.innerHTML += '<div style="color:#ff6b6b">Failed to load Three.js. Please refresh.</div>';
+    root.innerHTML += '<div class="game-error">Failed to load Three.js.</div>';
   };
   document.head.appendChild(script);
 }
 
-function bootGame(root, win) {
-  const container = root.querySelector('#game-container');
-  container.style.flex = '1';
-  container.style.position = 'relative';
+function bootThreeGame(root, win) {
+  const container = root.querySelector('#three-root');
+  const hud = root.querySelector('.game-hud');
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1020);
+  scene.background = new THREE.Color('#0b101a');
 
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
-  camera.position.set(0, 3, 6);
-  camera.lookAt(0, 0, 0);
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 300);
+  camera.position.set(0, 3.5, 7);
+  camera.lookAt(0, 0, -2);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(renderer.domElement);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.4);
-  scene.add(ambient);
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
   dirLight.position.set(5, 10, 5);
   scene.add(dirLight);
 
-  // Floor
-  const floorGeo = new THREE.PlaneGeometry(60, 60);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x141820, roughness: 1 });
+  const floorGeo = new THREE.PlaneGeometry(120, 120);
+  const floorMat = new THREE.MeshStandardMaterial({ color: '#141820', roughness: 1, metalness: 0 });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -1;
   scene.add(floor);
 
-  // Grid
-  const grid = new THREE.GridHelper(60, 60, 0x2c3344, 0x1d222d);
-  grid.position.y = -0.99;
+  const grid = new THREE.GridHelper(120, 120, '#323843', '#1d222d');
+  grid.position.y = -0.98;
   scene.add(grid);
 
-  // Player cube
   const playerGeo = new THREE.BoxGeometry(1, 1, 1);
-  const playerMat = new THREE.MeshStandardMaterial({ color: 0x60cdff });
+  const playerMat = new THREE.MeshStandardMaterial({ color: '#60cdff', roughness: 0.2, metalness: 0.1 });
   const player = new THREE.Mesh(playerGeo, playerMat);
   player.position.set(0, 0, 0);
   scene.add(player);
 
+  const obstacles = [];
+  const obstacleGeo = new THREE.BoxGeometry(1, 1, 1);
+  let score = 0;
+  let spawnTimer = 0;
+
   let velocityY = 0;
   let onGround = true;
-  const gravity = -0.025;
-  const jumpStrength = 0.45;
+  const gravity = -0.022;
+  const jumpForce = 0.42;
 
   function jump() {
     if (onGround) {
-      velocityY = jumpStrength;
+      velocityY = jumpForce;
       onGround = false;
     }
   }
@@ -437,60 +442,47 @@ function bootGame(root, win) {
   });
   container.addEventListener('pointerdown', jump);
 
-  const obstacles = [];
-  const obstacleGeo = new THREE.BoxGeometry(1, 1, 1);
-
   function spawnObstacle() {
-    const mat = new THREE.MeshStandardMaterial({ color: 0xff5577 });
+    const mat = new THREE.MeshStandardMaterial({ color: '#ff5577' });
     const mesh = new THREE.Mesh(obstacleGeo, mat);
-    mesh.position.set((Math.random() - 0.5) * 4, 0, -40);
+    mesh.position.set((Math.random() - 0.5) * 5, 0, -50);
     scene.add(mesh);
     obstacles.push(mesh);
   }
 
-  let spawnTimer = 0;
-  let score = 0;
-  const hud = root.querySelector('.game-hud');
-
   function resize() {
     const rect = container.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
+    if (!rect.width || !rect.height) return;
     renderer.setSize(rect.width, rect.height, false);
     camera.aspect = rect.width / rect.height;
     camera.updateProjectionMatrix();
   }
 
-  const ro = new ResizeObserver(resize);
-  ro.observe(container);
+  new ResizeObserver(resize).observe(container);
   resize();
 
   let lastTime = performance.now();
-  function animate(time) {
-    const dt = Math.min((time - lastTime) / 16.67, 3);
-    lastTime = time;
+  function animate(now) {
+    const raw = (now - lastTime) / 16.67;
+    const dt = Math.min(raw, 3);
+    lastTime = now;
 
-    // Physics
     velocityY += gravity * dt;
     player.position.y += velocityY * dt;
-
     if (player.position.y <= 0) {
       player.position.y = 0;
       velocityY = 0;
       onGround = true;
     }
+    player.rotation.x = -velocityY * 0.8;
 
-    // Player slight lean
-    player.rotation.x = -velocityY * 0.7;
-
-    // Move camera/floor/grid with world
-    const speed = 0.18 * dt;
+    const speed = 0.22 * dt;
     floor.position.z += speed;
-    floor.position.z %= 60;
-    grid.position.z = floor.position.z - 0.01;
+    floor.position.z %= 120;
+    grid.position.z = floor.position.z;
 
-    // Obstacles
     spawnTimer += dt;
-    if (spawnTimer > 70 + Math.random() * 40) {
+    if (spawnTimer > 45 + Math.random() * 35) {
       spawnTimer = 0;
       spawnObstacle();
     }
@@ -498,23 +490,23 @@ function bootGame(root, win) {
     for (let i = obstacles.length - 1; i >= 0; i--) {
       const ob = obstacles[i];
       ob.position.z += speed;
-      ob.rotation.y += 0.01 * dt;
+      ob.rotation.y += 0.012 * dt;
 
-      if (ob.position.z > 8) {
+      if (ob.position.z > 10) {
         scene.remove(ob);
         obstacles.splice(i, 1);
         score += 1;
+        continue;
       }
 
-      // Collision
       const dx = Math.abs(player.position.x - ob.position.x);
       const dz = Math.abs(player.position.z - ob.position.z);
-      if (dx < 0.85 && dz < 0.85 && player.position.y < 0.85) {
+      if (dx < 0.9 && dz < 0.9 && player.position.y < 0.9) {
         hud.textContent = `Collision! Score: ${score}`;
-        hud.style.color = '#ff6b6b';
+        hud.style.color = '#ff8a8a';
       } else {
-        hud.textContent = `Score: ${score} | SPACE/Tap to jump`;
-        hud.style.color = 'rgba(255,255,255,0.75)';
+        hud.textContent = `Score: ${score} | Jump with SPACE or tap`;
+        hud.style.color = 'rgba(255,255,255,0.8)';
       }
     }
 
